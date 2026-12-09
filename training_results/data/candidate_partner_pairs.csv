@@ -1,0 +1,5 @@
+﻿Candidate_ID,Candidate_SMILES,Pred_PCE,Pred_Sigma,T_max,Nearest_Partner_SMILES,Partner_Exp_PCE_Median,Partner_Exp_PCE_Min,Partner_Exp_PCE_Max,Partner_Record_Count
+Candidate-1,O=P(O)(O)CCCCn1c2ccccc2c2cc(-c3ccc4c5ccc(-c6ccc7c(c6)c6ccccc6n7CCCCP(=O)(O)O)cc5n(CCCCP(=O)(O)O)c4c3)ccc21,19.25548138,0.186822055,0.8571428571428571,O=P(O)(O)CCCCn1c2ccccc2c2cc(-c3ccccc3)ccc21,18.16,16.35,20.3,5
+Candidate-2,O=P(O)(O)CCCCn1c2ccccc2c2cc(-c3ccc4c(c3)c3cc(-c5ccc6c(c5)c5ccccc5n6CCCCP(=O)(O)O)ccc3n4CCCCP(=O)(O)O)ccc21,17.93529383,0.138418262,0.9230769230769231,O=P(O)(O)CCCCn1c2ccccc2c2cc(-c3ccccc3)ccc21,18.16,16.35,20.3,5
+Candidate-3,CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2CCCCP(=O)(O)O,17.90150817,0.110770947,0.9142857142857143,CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2CCCP(=O)(O)O,17.6,17.6,17.6,1
+Candidate-4,CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2CCP(=O)(O)O,16.82695664,0.137258034,0.8857142857142857,CC(C)(C)c1ccc2c(c1)c1ccc(C(C)(C)C)cc1n2CCP(=O)(O)O,16.4,16.4,16.4,1
