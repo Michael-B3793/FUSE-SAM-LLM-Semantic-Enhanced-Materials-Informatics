@@ -1,9 +1,3 @@
-"""加载已有权重，严格分组后评估训练集和测试集，保存预测和指标。
-
-默认加载项目 training_results/models/group.joblib 和 training_results/data/group.csv。
-数据需要包含权重要求的输入列，32维PCA特征已包含在配套数据中。
-运行：python training/group.py；可用 --weight、--data 和 --output-dir 指定路径。
-"""
 import os
 import sys
 import subprocess
@@ -68,7 +62,6 @@ def canonical_smiles(value):
 
 
 def strict_molecular_split(data, test_fraction, seed):
-    """合并同名或同结构记录；只用身份和记录数确定分组，不使用真值。"""
     name_column = "sam_name" if "sam_name" in data else "name"
     names = data[name_column].map(normalize).str.casefold().to_numpy()
     structures = data.SMILES.map(canonical_smiles).to_numpy()
@@ -95,7 +88,6 @@ def strict_molecular_split(data, test_fraction, seed):
     goal = (int(np.ceil(len(keys) * test_fraction)),
             int(np.ceil(len(set(structures)) * test_fraction)),
             int(np.ceil(len(data) * test_fraction)))
-    # 固定随机优先级，选择完整分组，兼顾分子数和记录数约9:1。
     states = {(0, 0, 0): ()}
     for key in np.random.RandomState(seed).permutation(keys):
         molecular_count, row_count = sizes[key]
@@ -173,7 +165,6 @@ def main():
     if not 0 < args.test_size < 1:
         raise ValueError("test-size must lie between zero and one.")
 
-    # 先加载已训练权重，再读取输入并进行固定分组评估。
     bundle = joblib.load(args.weight)
     required = {"pipeline", "feature_columns", "numeric_columns", "targets"}
     if not isinstance(bundle, dict) or not required.issubset(bundle):
